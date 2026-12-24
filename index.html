@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Fun – Learning Games</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1a1240">
 <style>
   :root{--red:#d62839;--green:#1f8a4c;--gold:#f6b93b;--blue:#1e88e5;--night1:#0b1d3a;--night2:#1d3f72;--ink:#22303f;}
   *{box-sizing:border-box}
@@ -3951,6 +3954,9 @@ $('#resetProg').onclick = () => {
   storeSet(PROG_KEY, ''); location.reload();
 };
 $('#repeatBtn').onclick = () => current && say(current.spoken, true);
+
+/* ===================== installable app: works offline ===================== */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
